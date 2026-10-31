@@ -1,0 +1,30 @@
+name: Vache du jour
+on:
+  schedule:
+    - cron: "42 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  vache:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Traire la vache du jour
+        run: |
+          {
+            echo "## 🐄 $(date -u +'%Y-%m-%d')"
+            echo '```'
+            ./generer.sh
+            echo '```'
+            echo ""
+          } >> VACHES.md
+      - name: Livrer le lait
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add VACHES.md
+          git diff --cached --quiet || git commit -m "vache: la traite du jour"
+          git push

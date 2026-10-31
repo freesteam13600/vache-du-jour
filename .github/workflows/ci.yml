@@ -1,0 +1,17 @@
+name: CI troupeau
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  verifier-vaches:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compter les vaches
+        run: |
+          nb=$(ls vaches/*.txt | wc -l)
+          echo "Troupeau actuel : $nb vaches"
+          test "$nb" -ge 3
+          for f in vaches/*.txt; do test -s "$f"; done
+          echo "Toutes les vaches sont bien nourries ✅"
